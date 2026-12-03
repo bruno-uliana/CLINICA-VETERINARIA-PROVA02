@@ -8,6 +8,7 @@ const pool = mysql.createPool(
         user: process.env.DB_USER, // USUÁRIO QUE FARÁ A CONEXÃO,
         password: process.env.DB_PASSWORD, // SENHA DO USUÁRIO,
         database: process.env.DB_NAME, // BANCO AO QUAL SE DESEJA CONECTAR, 
+        dateStrings: true,
         // SE TODOS ESTIVERAM OCUPADOS, DEIXA UM ESPERANDO, SEM DAR ERRO
         waitForConnections: true,
         // QUANTIDADE MÁXIMA DE CONEXÕES AO MESMO TEMPO

@@ -47,6 +47,10 @@ app.get("/login", (req, res) => {
 
 // CRIAÇÃO DAS ROTAS
 // IMPORTAR AS ROTAS DE USUÁRIO
+
+const agendamentoRoutes = require("./routes/agendamentoRoutes.js")
+app.use("/agendamentos", agendamentoRoutes)
+
 const usuarioRoutes = require("./routes/usuarioRoutes.js")
 app.use("/usuarios", usuarioRoutes)
 
@@ -61,6 +65,8 @@ app.use("/pets", petRoutes)
 app.get("/", (req, res) => {
     res.render('index')
 })
+
+
 
 
 
