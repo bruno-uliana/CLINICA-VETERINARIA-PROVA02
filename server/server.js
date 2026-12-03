@@ -50,6 +50,9 @@ app.get("/login", (req, res) => {
 const usuarioRoutes = require("./routes/usuarioRoutes.js")
 app.use("/usuarios", usuarioRoutes)
 
+const tutorRoutes = require("./routes/tutorRoutes.js")
+app.use("/tutores", tutorRoutes)
+
 // ROTAS PÚBLICAS
 app.get("/", (req, res) => {
     res.render('index')
