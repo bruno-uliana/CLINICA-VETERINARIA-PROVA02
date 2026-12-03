@@ -1,0 +1,65 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1 class="text-center">Pacientes - Pets</h1>
+
+    <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+    <a href="/pets/cadastrar" class="btn-solid theme-accent">+ Novo pet</a>
+
+    <!-- TABELA COM OS DADOS DOS PETS -->
+    <table class="table mt-5 table-bordered border-danger theme-danger fg-primary">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Espécie</th>
+                <th scope="col">Raça</th>
+                <th scope="col">Data de nascimento</th>
+                <th scope="col">Id do tutor</th>
+                <th scope="col">Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% if (listaPets.length === 0) { %>
+                <tr>
+                    <td colspan="7" class="text-center">Nenhum pet cadastrado.</td>
+                </tr>
+            <% } %>
+
+            <!-- LAÇO DE REPETIÇÃO PARA PERCORRER A LISTA VINDA DO BACKEND -->
+            <% listaPets.forEach(pet => { %>
+                <tr>
+                    <td><%= pet.id_pet %></td>
+                    <td><%= pet.nome %></td>
+                    <td><%= pet.especie %></td>
+                    <td><%= pet.raca %></td>
+                    <td>
+                        <% if (pet.dt_nascimento instanceof Date) { %>
+                            <%= pet.dt_nascimento.toLocaleDateString('pt-BR') %>
+                        <% } else if (pet.dt_nascimento) { %>
+                            <%= pet.dt_nascimento.split('-').reverse().join('/') %>
+                        <% } %>
+                    </td>
+                    <td><%= pet.tutor %></td>
+
+                    <!-- BOTÕES DE AÇÕES -->
+                    <td class="d-flex justify-content-center gap-3">
+                        <!-- BOTÃO DE EDITAR -->
+                        <a href="/pets/editar/<%= pet.id_pet %>" class="btn-solid theme-warning">Editar</a>
+
+                        <!-- BOTÃO DE EXCLUIR -->
+                        <form action="/pets/deletar/<%= pet.id_pet %>" method="post"
+                              onsubmit="return confirm('Deseja realmente excluir esse pet?')">
+                            <button type="submit" class="btn-solid theme-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

@@ -1,0 +1,72 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+    <h1 class="fg-accent">Editar pet</h1>
+
+    <% if (!petEditado) { %>
+        <p>Pet não encontrado.</p>
+        <a href="/pets">Voltar para a lista de pets</a>
+    <% } else { %>
+
+        <%
+            // O CAMPO DATE DO FORMULÁRIO USA O FORMATO AAAA-MM-DD
+            let dataNascimento = petEditado.dt_nascimento || ''
+
+            if (dataNascimento instanceof Date) {
+                const ano = dataNascimento.getFullYear()
+                const mes = String(dataNascimento.getMonth() + 1).padStart(2, '0')
+                const dia = String(dataNascimento.getDate()).padStart(2, '0')
+                dataNascimento = `${ano}-${mes}-${dia}`
+            }
+        %>
+
+        <!-- FORMULÁRIO DE EDIÇÃO COM OS DADOS DO PET -->
+        <form action="/pets/editar/<%= petEditado.id_pet %>" method="post">
+
+            <!-- CAIXINHA DE NOME -->
+            <div class="form-group">
+                <label for="nome">Nome do pet</label>
+                <input type="text" name="nome" id="nome" class="form-control"
+                       value="<%= petEditado.nome %>" maxlength="100" required>
+            </div>
+
+            <!-- CAIXINHA DE ESPÉCIE -->
+            <div class="form-group">
+                <label for="especie">Espécie</label>
+                <input type="text" name="especie" id="especie" class="form-control"
+                       value="<%= petEditado.especie %>" maxlength="45">
+            </div>
+
+            <!-- CAIXINHA DE RAÇA -->
+            <div class="form-group">
+                <label for="raca">Raça</label>
+                <input type="text" name="raca" id="raca" class="form-control"
+                       value="<%= petEditado.raca %>" maxlength="100">
+            </div>
+
+            <!-- CAIXINHA DE DATA DE NASCIMENTO -->
+            <div class="form-group">
+                <label for="dt_nascimento">Data de nascimento</label>
+                <input type="date" name="dt_nascimento" id="dt_nascimento"
+                       class="form-control" value="<%= dataNascimento %>" required>
+            </div>
+
+            <!-- CAIXINHA DE ID DO TUTOR -->
+            <div class="form-group">
+                <label for="tutor">Id do tutor</label>
+                <input type="number" name="tutor" id="tutor" class="form-control"
+                       value="<%= petEditado.tutor %>" min="1" step="1" required>
+            </div>
+
+            <!-- BOTÃO DE ENVIO -->
+            <button type="submit" class="btn-subtle theme-success mt-3">
+                Salvar alterações
+            </button>
+        </form>
+
+    <% } %>
+</main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>
