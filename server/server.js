@@ -53,6 +53,10 @@ app.use("/usuarios", usuarioRoutes)
 const tutorRoutes = require("./routes/tutorRoutes.js")
 app.use("/tutores", tutorRoutes)
 
+// IMPORTAR AS ROTAS DE PETS
+const petRoutes = require("./routes/petRoutes.js")
+app.use("/pets", petRoutes)
+
 // ROTAS PÚBLICAS
 app.get("/", (req, res) => {
     res.render('index')
